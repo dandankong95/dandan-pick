@@ -223,8 +223,18 @@ CATS = [
     ("stay", "숙소·여행"),
     ("recipe", "자취 레시피"),
     ("tool", "웹툴·타로"),
+    ("babypin", "아기핀"),
 ]
 CATLABEL = dict(CATS)
+
+# ── 아기핀 큐레이션 (2026-12-09 준비) ────────────────────────────────
+# 단단콩님이 실제 제휴 링크(쿠팡 파트너스 등)를 주시면 아래 형식 그대로 추가한다.
+# 리스트가 비어 있으면 '아기핀' 탭도 카드도 화면에 나타나지 않는다(빈 탭·임시 문구 없음).
+# 형식 예) dict(cat="babypin", title="아기 똑딱핀 6종 세트", price="9,900원",
+#               src="쿠팡 파트너스", url="https://...", badge="NEW",
+#               desc="끝이 둥글어 머리 자국이 안 남는 5g 핀.", tags="아기 머리핀 똑딱핀")
+BABYPIN = []
+ITEMS += BABYPIN
 
 e = html.escape
 
@@ -252,9 +262,12 @@ def card(i, it):
 
 
 cards = "\n".join(card(i + 1, it) for i, it in enumerate(ITEMS))
+# 항목이 하나도 없는 카테고리는 탭을 만들지 않는다(빈 탭이 화면에 남지 않도록).
+_used = {it["cat"] for it in ITEMS}
+VISIBLE_CATS = [(k, label) for k, label in CATS if k == "all" or k in _used]
 tabs = "\n".join(
     f'        <button class="tab{" on" if k == "all" else ""}" type="button" data-filter="{k}">{e(label)}</button>'
-    for k, label in CATS
+    for k, label in VISIBLE_CATS
 )
 
 HTML = f"""<!DOCTYPE html>
@@ -591,7 +604,7 @@ footer .mark {{ color: var(--gold); }}
       </div>
       <div class="stats">
         <span><b>{len(ITEMS)}</b>개 담음</span>
-        <span>카테고리 <b>{len(CATS) - 1}</b>개</span>
+        <span>카테고리 <b>{len(VISIBLE_CATS) - 1}</b>개</span>
         <span>업데이트 <b>2026.12.08</b></span>
       </div>
     </div>
