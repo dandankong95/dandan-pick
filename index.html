@@ -64,7 +64,7 @@ body {
   position: relative;
   border: 1px solid var(--gold-line);
   border-radius: 4px;
-  padding: 26px 20px 24px;
+  padding: 24px 20px 22px;
   background: linear-gradient(180deg, var(--paper) 0%, var(--paper2) 100%);
   box-shadow: var(--shadow);
   overflow: hidden;
@@ -86,15 +86,29 @@ body {
 @media (max-width: 420px) {
   .moon { width: 132px; height: 132px; right: -30px; top: -20px; opacity: .42; }
 }
+.hero-top {
+  display: flex; align-items: center; gap: 14px;
+  position: relative; z-index: 1;
+}
+.avatar {
+  flex: 0 0 auto;
+  width: 68px; height: 68px; border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--gold);
+  box-shadow: 0 0 0 4px rgba(176,138,69,.14);
+  background: var(--paper2);
+}
+.hero-text { min-width: 0; }
 .seal {
-  width: 46px; height: 46px; border-radius: 50%;
+  position: absolute; top: 12px; right: 12px;
+  width: 36px; height: 36px; border-radius: 50%;
   border: 1px solid var(--gold);
   display: grid; place-items: center;
   color: var(--gold);
   font-family: var(--display);
-  font-size: 13px; letter-spacing: .04em;
-  margin-bottom: 14px;
-  background: radial-gradient(circle at 30% 25%, rgba(176,138,69,.16), transparent 70%);
+  font-size: 10.5px; letter-spacing: .02em;
+  background: var(--paper2);
+  opacity: .92;
 }
 .overline {
   font-family: var(--body);
@@ -104,13 +118,13 @@ body {
 h1 {
   font-family: var(--display);
   font-weight: 700;
-  font-size: clamp(30px, 8.4vw, 46px);
-  line-height: 1.18;
+  font-size: clamp(26px, 7.2vw, 42px);
+  line-height: 1.2;
   letter-spacing: -.01em;
-  margin: 0 0 10px;
+  margin: 0 0 6px;
   color: var(--plum);
 }
-.tagline { margin: 0; color: var(--plum-mid); font-size: 14.5px; }
+.tagline { margin: 0; color: var(--plum-mid); font-size: 13.5px; }
 .stats {
   display: flex; flex-wrap: wrap; gap: 6px 14px;
   margin-top: 18px; padding-top: 14px;
@@ -308,9 +322,14 @@ footer .mark { color: var(--gold); }
         <path d="M76 8a52 52 0 1 0 34 78A44 44 0 0 1 76 8z" fill="currentColor" opacity=".07"/>
       </svg>
       <div class="seal">달빛</div>
-      <p class="overline">Atelier Dalbit</p>
-      <h1>단단콩 큐레이션</h1>
-      <p class="tagline">놓치면 아쉬운 것만 골라 담았어요.</p>
+      <div class="hero-top">
+        <img class="avatar" src="assets/avatar.jpg" alt="단단콩 캐릭터" width="68" height="68" loading="eager">
+        <div class="hero-text">
+          <p class="overline">Atelier Dalbit</p>
+          <h1>단단콩 큐레이션</h1>
+          <p class="tagline">놓치면 아쉬운 것만 골라 담았어요.</p>
+        </div>
+      </div>
       <div class="stats">
         <span><b>49</b>개 담음</span>
         <span>카테고리 <b>5</b>개</span>
