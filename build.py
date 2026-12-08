@@ -218,12 +218,12 @@ ITEMS = [
 
 CATS = [
     ("all", "전체"),
+    ("babypin", "아기핀"),
     ("digital", "디지털·가계부"),
     ("item", "10초 꿀템"),
     ("stay", "숙소·여행"),
     ("recipe", "자취 레시피"),
     ("tool", "웹툴·타로"),
-    ("babypin", "아기핀"),
 ]
 CATLABEL = dict(CATS)
 
@@ -233,8 +233,22 @@ CATLABEL = dict(CATS)
 # 형식 예) dict(cat="babypin", title="아기 똑딱핀 6종 세트", price="9,900원",
 #               src="쿠팡 파트너스", url="https://...", badge="NEW",
 #               desc="끝이 둥글어 머리 자국이 안 남는 5g 핀.", tags="아기 머리핀 똑딱핀")
-BABYPIN = []
-ITEMS += BABYPIN
+BABYPIN = [
+    dict(cat="babypin", title="채니봉봉 플라밍고 헤어핀세트 8종", price="9,800원",
+         src="쿠팡 · 로켓배송", url="https://link.coupang.com/a/jkmSctZd4m", badge="NEW",
+         desc="리본핀·꽃집게핀·레이스핀·스팽글핀까지 8종이 한 박스에. 뚜껑 덮인 선물박스라 그대로 줘도 돼요. KC인증(36개월 이상).",
+         tags="아기핀 유아머리핀 여아헤어핀 리본핀 똑딱핀 헤어핀세트 돌선물 채니봉봉 플라밍고"),
+    dict(cat="babypin", title="라라데이 똑딱핀 위드플라워 9p 세트", price="9,900원",
+         src="쿠팡 · 로켓배송", url="https://link.coupang.com/a/jkmXpD8I2u", badge="NEW",
+         desc="앞머리·잔머리 잡는 납작 똑딱핀 9개. 노랑·핑크·브라운 세 톤에 체크·꽃·도트 무늬가 섞여 있어요. KC인증(4세 이상).",
+         tags="똑딱핀 아기똑딱핀 앞머리핀 잔머리핀 유아헤어핀 라라데이 위드플라워 9p"),
+    dict(cat="babypin", title="미미모 여아 헤어핀 선물세트 9종", price="11,900원",
+         src="쿠팡", url="https://link.coupang.com/a/jkm1zExED6", badge="NEW",
+         desc="리본·꽃자수·코사지까지 9종을 라벤더·그레이·크림으로 맞춘 선물박스. 정가 25,900원에서 내려온 가격이에요. KC인증(3세 이상).",
+         tags="아기핀 헤어핀선물세트 출산선물 돌선물 라일락 미미모 유아액세서리"),
+]
+# 아기핀은 맨 앞에 보이게 한다(인스타 프로필 링크에서 '아기핀' 탭으로 바로 들어오므로).
+ITEMS = BABYPIN + ITEMS
 
 e = html.escape
 
@@ -276,9 +290,9 @@ HTML = f"""<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>단단콩 픽 · 놓치면 아쉬운 것만</title>
-<meta name="description" content="단단콩이 직접 써보고 만든 것만 골라 담은 큐레이션. 가계부·꿀템·숙소·자취 레시피·웹툴을 한 페이지에.">
+<meta name="description" content="단단콩이 직접 써보고 만든 것만 골라 담은 큐레이션. 아기핀·가계부·꿀템·숙소·자취 레시피·웹툴을 한 페이지에.">
 <meta property="og:title" content="단단콩 픽 · 놓치면 아쉬운 것만">
-<meta property="og:description" content="가계부 PDF부터 올리브영 꿀템, 연말 숙소, 3분 레시피, 무료 웹툴까지 한 번에.">
+<meta property="og:description" content="KC인증 아기핀부터 가계부 PDF, 올리브영 꿀템, 연말 숙소, 3분 레시피, 무료 웹툴까지 한 번에.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#f8f2e7">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233f1733'/%3E%3Cpath d='M40 16a18 18 0 1 0 8 24 14 14 0 0 1-8-24z' fill='%23e3cea0'/%3E%3C/svg%3E">
@@ -605,7 +619,7 @@ footer .mark {{ color: var(--gold); }}
       <div class="stats">
         <span><b>{len(ITEMS)}</b>개 담음</span>
         <span>카테고리 <b>{len(VISIBLE_CATS) - 1}</b>개</span>
-        <span>업데이트 <b>2026.12.08</b></span>
+        <span>업데이트 <b>2026.12.09</b></span>
       </div>
     </div>
   </header>
@@ -614,7 +628,7 @@ footer .mark {{ color: var(--gold); }}
     <div class="searchrow">
       <label class="search">
         <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8"/></svg>
-        <input id="q" type="search" placeholder="가계부, 립밤, 온천, 3분…" autocomplete="off" aria-label="큐레이션 검색">
+        <input id="q" type="search" placeholder="아기핀, 가계부, 립밤, 온천…" autocomplete="off" aria-label="큐레이션 검색">
       </label>
       <span class="count" id="count"><b>{len(ITEMS)}</b>개</span>
     </div>
@@ -637,13 +651,14 @@ footer .mark {{ color: var(--gold); }}
     <section>
       <h2>제휴 · 판매 링크 안내</h2>
       이 페이지에는 제휴·판매 링크가 들어 있어요. 링크를 거쳐 구매가 이루어지면 일정액의 수수료를 받을 수 있고, 구매 가격은 달라지지 않아요.<br>
+      · 쿠팡 — 쿠팡 파트너스 활동의 일환으로, 링크를 거쳐 구매가 이루어지면 일정액의 수수료를 제공받습니다. 구매 가격은 달라지지 않아요.<br>
       · 올리브영 — 쇼핑 큐레이터 활동의 일환으로, 구매가 발생할 경우 일정액의 수수료를 제공받습니다.<br>
       · 토스쇼핑 — 쉐어링크 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다.<br>
       · 스마트스토어·크몽·래피드·마플샵 — 직접 판매하는 상품·서비스예요.
     </section>
     <section>
       <h2>가격과 재고</h2>
-      적어 둔 가격은 <b>2026년 12월 8일 확인 기준</b>이에요. 판매처 사정으로 바뀔 수 있으니, 링크를 눌렀을 때 보이는 가격이 우선이에요. 숙소·꿀템 영상은 기준일과 가격 변동 안내를 함께 봐 주세요.
+      적어 둔 가격은 <b>2026년 12월 9일 확인 기준</b>이에요. 판매처 사정으로 바뀔 수 있으니, 링크를 눌렀을 때 보이는 가격이 우선이에요. 아기핀 3종 가격은 12월 8~9일 쿠팡 판매가 기준이고, 숙소·꿀템 영상은 기준일과 가격 변동 안내를 함께 봐 주세요.
     </section>
     <section>
       <h2>개인정보</h2>
