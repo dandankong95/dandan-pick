@@ -1213,16 +1213,29 @@ footer .mark { color: var(--gold); }
     empty.classList.toggle('show', shown === 0);
   }
 
+  function setActive(key) {
+    var found = false;
+    tabs.forEach(function (x) {
+      var on = x.getAttribute('data-filter') === key;
+      x.classList.toggle('on', on);
+      if (on) found = true;
+    });
+    active = found ? key : 'all';
+    apply();
+  }
+
   tabs.forEach(function (t) {
     t.addEventListener('click', function () {
-      tabs.forEach(function (x) { x.classList.remove('on'); });
-      t.classList.add('on');
-      active = t.getAttribute('data-filter');
-      apply();
+      var key = t.getAttribute('data-filter');
+      setActive(key);
+      if (history.replaceState) history.replaceState(null, '', key === 'all' ? location.pathname + location.search : '#' + key);
     });
   });
 
   q.addEventListener('input', apply);
+
+  var deep = (location.hash || '').replace('#', '');
+  if (deep) setActive(deep);
 
   var timer;
   function say(msg) {
