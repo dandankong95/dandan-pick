@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>단단콩 픽 · 놓치면 아쉬운 것만</title>
+<meta name="description" content="단단콩이 직접 써보고 만든 것만 골라 담은 큐레이션. 가계부·꿀템·숙소·자취 레시피·웹툴을 한 페이지에.">
+<meta property="og:title" content="단단콩 픽 · 놓치면 아쉬운 것만">
+<meta property="og:description" content="가계부 PDF부터 올리브영 꿀템, 연말 숙소, 3분 레시피, 무료 웹툴까지 한 번에.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f8f2e7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233f1733'/%3E%3Cpath d='M40 16a18 18 0 1 0 8 24 14 14 0 0 1-8-24z' fill='%23e3cea0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #f8f2e7;
+  --paper: #fffdf7;
+  --paper2: #fdf7ea;
+  --plum: #3f1733;
+  --plum-mid: #653c58;
+  --plum-soft: #8d6a80;
+  --gold: #b08a45;
+  --gold-line: #ddc79b;
+  --ink: #2d1b26;
+  --shadow: 0 1px 0 rgba(63,23,51,.04), 0 10px 24px -18px rgba(63,23,51,.55);
+  --display: "Gowun Batang", "Nanum Myeongjo", "Apple SD Gothic Neo", serif;
+  --body: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cream: #1b1017;
+    --paper: #241620;
+    --paper2: #2a1a25;
+    --plum: #f6ece1;
+    --plum-mid: #e2c9d8;
+    --plum-soft: #b394a6;
+    --gold: #dcb877;
+    --gold-line: #5c4433;
+    --ink: #f4e9df;
+    --shadow: 0 1px 0 rgba(0,0,0,.3), 0 12px 26px -18px rgba(0,0,0,.9);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(120% 60% at 50% -10%, rgba(176,138,69,.10), transparent 62%),
+    repeating-linear-gradient(0deg, rgba(63,23,51,.014) 0 1px, transparent 1px 4px);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 18px; }
+
+/* ── hero ── */
+.hero { padding: 34px 0 8px; position: relative; }
+.hero .inner {
+  position: relative;
+  border: 1px solid var(--gold-line);
+  border-radius: 4px;
+  padding: 26px 20px 24px;
+  background: linear-gradient(180deg, var(--paper) 0%, var(--paper2) 100%);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.hero .inner::after {
+  content: "";
+  position: absolute; inset: 5px;
+  border: 1px solid color-mix(in srgb, var(--gold-line) 60%, transparent);
+  border-radius: 2px;
+  pointer-events: none;
+}
+.seal {
+  width: 46px; height: 46px; border-radius: 50%;
+  border: 1px solid var(--gold);
+  display: grid; place-items: center;
+  color: var(--gold);
+  font-family: var(--display);
+  font-size: 13px; letter-spacing: .04em;
+  margin-bottom: 14px;
+  background: radial-gradient(circle at 30% 25%, rgba(176,138,69,.16), transparent 70%);
+}
+.overline {
+  font-family: var(--body);
+  font-size: 10.5px; letter-spacing: .28em; text-transform: uppercase;
+  color: var(--gold); margin: 0 0 8px;
+}
+h1 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(30px, 8.4vw, 46px);
+  line-height: 1.18;
+  letter-spacing: -.01em;
+  margin: 0 0 10px;
+  color: var(--plum);
+}
+.tagline { margin: 0; color: var(--plum-mid); font-size: 14.5px; }
+.stats {
+  display: flex; flex-wrap: wrap; gap: 6px 14px;
+  margin-top: 18px; padding-top: 14px;
+  border-top: 1px solid var(--gold-line);
+  font-size: 12px; color: var(--plum-soft);
+}
+.stats b { color: var(--plum); font-weight: 600; }
+
+/* ── toolbar ── */
+.toolbar {
+  position: sticky; top: 0; z-index: 20;
+  margin-top: 16px;
+  padding: 10px 0 11px;
+  background: var(--cream);
+  background: color-mix(in srgb, var(--cream) 92%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--gold-line);
+}
+.searchrow { display: flex; align-items: center; gap: 10px; }
+.search {
+  flex: 1 1 auto; min-width: 0;
+  display: flex; align-items: center; gap: 8px;
+  background: var(--paper);
+  border: 1px solid var(--gold-line);
+  border-radius: 999px;
+  padding: 9px 14px;
+}
+.search svg { color: var(--gold); flex: none; }
+.search input {
+  flex: 1 1 auto; min-width: 0;
+  border: 0; outline: 0; background: transparent;
+  font-family: var(--body); font-size: 14.5px; color: var(--ink);
+}
+.search input::placeholder { color: var(--plum-soft); }
+.count { flex: none; font-size: 12px; color: var(--plum-soft); white-space: nowrap; }
+.count b { color: var(--plum); }
+.tabs {
+  display: flex; gap: 8px; margin-top: 10px;
+  overflow-x: auto; overflow-y: hidden;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  padding-bottom: 2px;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex: 0 0 auto;
+  font-family: var(--body); font-size: 13px; font-weight: 500;
+  color: var(--plum-mid);
+  background: transparent;
+  border: 1px solid var(--gold-line);
+  border-radius: 999px;
+  padding: 7px 13px;
+  cursor: pointer;
+  transition: background .18s, color .18s, border-color .18s;
+}
+.tab:hover { border-color: var(--gold); color: var(--plum); }
+.tab.on {
+  background: var(--plum); color: #fdf8ef;
+  border-color: var(--plum);
+  box-shadow: inset 0 0 0 1px rgba(227,206,160,.55);
+}
+
+/* ── grid ── */
+main { padding: 18px 0 8px; }
+.grid {
+  display: grid; gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 560px) { .grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (min-width: 900px) { .grid { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; } }
+
+.card {
+  position: relative;
+  display: flex; flex-direction: column;
+  background: var(--paper);
+  border: 1px solid var(--gold-line);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.card::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: linear-gradient(180deg, var(--gold), transparent 85%);
+  opacity: .55;
+}
+.card:hover { transform: translateY(-2px); border-color: var(--gold); }
+.card.hide { display: none; }
+.badge {
+  position: absolute; top: 10px; right: 10px; z-index: 2;
+  font-size: 10px; letter-spacing: .06em; font-weight: 700;
+  color: #fdf8ef; background: var(--gold);
+  padding: 3px 7px; border-radius: 3px;
+}
+.card-main {
+  display: block; flex: 1 1 auto;
+  padding: 14px 15px 10px 17px;
+  color: inherit; text-decoration: none;
+}
+.no {
+  display: inline-block;
+  font-family: var(--body); font-size: 10px; letter-spacing: .16em;
+  color: var(--gold); margin-bottom: 6px;
+}
+.cat-chip {
+  display: inline-block;
+  font-size: 10.5px; letter-spacing: .04em;
+  color: var(--plum-soft);
+  border: 1px solid var(--gold-line);
+  border-radius: 3px;
+  padding: 1px 6px;
+  margin-left: 6px;
+}
+.card h3 {
+  font-family: var(--display);
+  font-size: 17.5px; font-weight: 700; line-height: 1.42;
+  margin: 8px 0 6px; color: var(--plum);
+  letter-spacing: -.005em;
+}
+.card p { margin: 0; font-size: 13px; line-height: 1.62; color: var(--plum-mid); }
+.foot {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 12px 11px 17px;
+  border-top: 1px dashed var(--gold-line);
+  margin-top: 10px;
+}
+.price {
+  font-family: var(--display); font-weight: 700; font-size: 14.5px;
+  color: var(--plum); white-space: nowrap;
+}
+.src {
+  flex: 1 1 auto; min-width: 0;
+  font-size: 11px; color: var(--plum-soft);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.copy {
+  flex: none; display: inline-flex; align-items: center; gap: 5px;
+  font-family: var(--body); font-size: 11.5px; font-weight: 500;
+  color: var(--plum-mid);
+  background: transparent;
+  border: 1px solid var(--gold-line);
+  border-radius: 999px;
+  padding: 5px 9px;
+  cursor: pointer;
+  transition: background .16s, color .16s, border-color .16s;
+}
+.copy:hover { color: var(--plum); border-color: var(--gold); background: var(--paper2); }
+.copy.done { background: var(--plum); color: #fdf8ef; border-color: var(--plum); }
+
+.empty {
+  display: none;
+  text-align: center; padding: 44px 12px; color: var(--plum-mid);
+  border: 1px dashed var(--gold-line); border-radius: 10px; background: var(--paper2);
+}
+.empty.show { display: block; }
+.empty strong { display: block; font-family: var(--display); font-size: 17px; color: var(--plum); margin-bottom: 6px; }
+
+/* ── footer ── */
+footer {
+  margin-top: 28px; padding: 22px 0 calc(30px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--gold-line);
+  color: var(--plum-soft); font-size: 11.5px; line-height: 1.75;
+}
+footer h2 {
+  font-family: var(--display); font-size: 13px; color: var(--plum);
+  margin: 0 0 6px; letter-spacing: .02em;
+}
+footer section + section { margin-top: 14px; }
+footer .fine { margin: 16px 0 0; font-size: 11px; }
+footer .mark { color: var(--gold); }
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 14px);
+  background: var(--plum); color: #fdf8ef;
+  font-size: 12.5px; padding: 9px 16px; border-radius: 999px;
+  opacity: 0; pointer-events: none;
+  transition: opacity .2s, transform .2s;
+  box-shadow: 0 10px 24px -12px rgba(0,0,0,.6);
+  z-index: 60;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="inner">
+      <div class="seal">달빛</div>
+      <p class="overline">Atelier Dalbit · Curated by Dandankong</p>
+      <h1>단단콩 큐레이션</h1>
+      <p class="tagline">놓치면 아쉬운 것만 골라 담았어요.</p>
+      <div class="stats">
+        <span><b>49</b>개 담음</span>
+        <span>카테고리 <b>5</b>개</span>
+        <span>업데이트 <b>2026.12.08</b></span>
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="searchrow">
+      <label class="search">
+        <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8"/></svg>
+        <input id="q" type="search" placeholder="가계부, 립밤, 온천, 3분…" autocomplete="off" aria-label="큐레이션 검색">
+      </label>
+      <span class="count" id="count"><b>49</b>개</span>
+    </div>
+    <nav class="tabs" aria-label="카테고리">
+        <button class="tab on" type="button" data-filter="all">전체</button>
+        <button class="tab" type="button" data-filter="digital">디지털·가계부</button>
+        <button class="tab" type="button" data-filter="item">10초 꿀템</button>
+        <button class="tab" type="button" data-filter="stay">숙소·여행</button>
+        <button class="tab" type="button" data-filter="recipe">자취 레시피</button>
+        <button class="tab" type="button" data-filter="tool">웹툴·타로</button>
+    </nav>
+  </div>
+
+  <main>
+    <div class="grid" id="grid">
+      <article class="card" data-cat="digital" data-search="2027 만년형 가계부 · 플래너 7종 풀세트 습관·예산·주간·하루·지출·무지출까지 7장. 프린트해서 바로 쓰는 pdf예요. 가계부 플래너 2027 다이어리 굿노트 pdf 아틀리에달빛 스마트스토어 · 아틀리에 달빛">
+        <span class="badge">오픈특가</span>
+        <a class="card-main" href="https://naver.me/FJOSEouG" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.01</span>
+          <span class="cat-chip">디지털·가계부</span>
+          <h3>2027 만년형 가계부 · 플래너 7종 풀세트</h3>
+          <p>습관·예산·주간·하루·지출·무지출까지 7장. 프린트해서 바로 쓰는 PDF예요.</p>
+        </a>
+        <div class="foot">
+          <span class="price">4,900원</span>
+          <span class="src">스마트스토어 · 아틀리에 달빛</span>
+          <button class="copy" type="button" data-url="https://naver.me/FJOSEouG" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="digital" data-search="체험단 · 기자단 복붙 신청멘트 30선 23쪽. 멘트 30종 + 원고 구조 8단 + 14일 복구 루틴까지 한 번에. 체험단 기자단 신청멘트 원고 전자책 pdf 스마트스토어 · 아틀리에 달빛">
+        <span class="badge">NEW</span>
+        <a class="card-main" href="https://naver.me/xSBXqdT6" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.02</span>
+          <span class="cat-chip">디지털·가계부</span>
+          <h3>체험단 · 기자단 복붙 신청멘트 30선</h3>
+          <p>23쪽. 멘트 30종 + 원고 구조 8단 + 14일 복구 루틴까지 한 번에.</p>
+        </a>
+        <div class="foot">
+          <span class="price">9,900원</span>
+          <span class="src">스마트스토어 · 아틀리에 달빛</span>
+          <button class="copy" type="button" data-url="https://naver.me/xSBXqdT6" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="digital" data-search="2026·2027 자취생 · 청년 지원금 총정리 25쪽. 월세지원·주거급여·청약통장·교통비·통신비까지 숨은 돈 찾기. 지원금 청년 자취생 월세 환급 전자책 pdf 스마트스토어 · 아틀리에 달빛">
+        <span class="badge">NEW</span>
+        <a class="card-main" href="https://naver.me/FTdlaJIe" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.03</span>
+          <span class="cat-chip">디지털·가계부</span>
+          <h3>2026·2027 자취생 · 청년 지원금 총정리</h3>
+          <p>25쪽. 월세지원·주거급여·청약통장·교통비·통신비까지 숨은 돈 찾기.</p>
+        </a>
+        <div class="foot">
+          <span class="price">9,900원</span>
+          <span class="src">스마트스토어 · 아틀리에 달빛</span>
+          <button class="copy" type="button" data-url="https://naver.me/FTdlaJIe" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="digital" data-search="아틀리에 달빛 스토어 전체 보기 가계부·신청멘트·지원금 pdf를 한 가게에 모았어요. 네이버에서 바로 결제돼요. 스마트스토어 아틀리에달빛 스토어 스마트스토어">
+        
+        <a class="card-main" href="https://smartstore.naver.com/atelierdalbit" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.04</span>
+          <span class="cat-chip">디지털·가계부</span>
+          <h3>아틀리에 달빛 스토어 전체 보기</h3>
+          <p>가계부·신청멘트·지원금 PDF를 한 가게에 모았어요. 네이버에서 바로 결제돼요.</p>
+        </a>
+        <div class="foot">
+          <span class="price">3종 판매중</span>
+          <span class="src">스마트스토어</span>
+          <button class="copy" type="button" data-url="https://smartstore.naver.com/atelierdalbit" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="digital" data-search="래피드 · 2027 플래너 7종 세트 스마트스토어와 같은 플래너를 래피드에서도 살 수 있어요. 래피드 플래너 가계부 2027 래피드">
+        
+        <a class="card-main" href="https://www.latpeed.com/products/WmxTd" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.05</span>
+          <span class="cat-chip">디지털·가계부</span>
+          <h3>래피드 · 2027 플래너 7종 세트</h3>
+          <p>스마트스토어와 같은 플래너를 래피드에서도 살 수 있어요.</p>
+        </a>
+        <div class="foot">
+          <span class="price">5,000원</span>
+          <span class="src">래피드</span>
+          <button class="copy" type="button" data-url="https://www.latpeed.com/products/WmxTd" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="digital" data-search="래피드 · 체험단 지원멘트 &amp; 후기 템플릿 40선 지원멘트와 후기 템플릿 40종. 19쪽 pdf. 래피드 체험단 후기 템플릿 래피드">
+        
+        <a class="card-main" href="https://www.latpeed.com/products/McP08" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.06</span>
+          <span class="cat-chip">디지털·가계부</span>
+          <h3>래피드 · 체험단 지원멘트 &amp; 후기 템플릿 40선</h3>
+          <p>지원멘트와 후기 템플릿 40종. 19쪽 PDF.</p>
+        </a>
+        <div class="foot">
+          <span class="price">7,900원</span>
+          <span class="src">래피드</span>
+          <button class="copy" type="button" data-url="https://www.latpeed.com/products/McP08" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="digital" data-search="래피드 · 자취생 · 청년 지원금 총정리 받을 수 있는 돈만 골라 담은 25쪽. 신청 순서까지 정리했어요. 래피드 지원금 청년 자취생 래피드">
+        
+        <a class="card-main" href="https://www.latpeed.com/products/hxGDg" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.07</span>
+          <span class="cat-chip">디지털·가계부</span>
+          <h3>래피드 · 자취생 · 청년 지원금 총정리</h3>
+          <p>받을 수 있는 돈만 골라 담은 25쪽. 신청 순서까지 정리했어요.</p>
+        </a>
+        <div class="foot">
+          <span class="price">7,900원</span>
+          <span class="src">래피드</span>
+          <button class="copy" type="button" data-url="https://www.latpeed.com/products/hxGDg" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="digital" data-search="래피드 · 블로그 · 릴스 제목 카피 120선 눌리게 만드는 제목 120개. 18쪽 pdf. 래피드 카피 제목 블로그 릴스 래피드">
+        
+        <a class="card-main" href="https://www.latpeed.com/products/-SF82" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.08</span>
+          <span class="cat-chip">디지털·가계부</span>
+          <h3>래피드 · 블로그 · 릴스 제목 카피 120선</h3>
+          <p>눌리게 만드는 제목 120개. 18쪽 PDF.</p>
+        </a>
+        <div class="foot">
+          <span class="price">9,900원</span>
+          <span class="src">래피드</span>
+          <button class="copy" type="button" data-url="https://www.latpeed.com/products/-SF82" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="digital" data-search="크몽 · 단단콩 전문가 페이지 블로그 원고·카드뉴스·숏폼 편집·ai 연출컷까지. 필요한 작업만 골라 요청해요. 크몽 외주 원고 카드뉴스 숏폼 대행 크몽">
+        
+        <a class="card-main" href="https://kmong.com/@단단콩" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.09</span>
+          <span class="cat-chip">디지털·가계부</span>
+          <h3>크몽 · 단단콩 전문가 페이지</h3>
+          <p>블로그 원고·카드뉴스·숏폼 편집·AI 연출컷까지. 필요한 작업만 골라 요청해요.</p>
+        </a>
+        <div class="foot">
+          <span class="price">판매중 7건</span>
+          <span class="src">크몽</span>
+          <button class="copy" type="button" data-url="https://kmong.com/@단단콩" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="digital" data-search="마플샵 · 단단콩의취향공방 폰케이스·후드티·모찌 굿즈. 주문하면 바로 제작에 들어가요. 마플샵 폰케이스 굿즈 모찌 후드티 마플샵">
+        
+        <a class="card-main" href="https://marpple.shop/kr/dandankong_shop" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.10</span>
+          <span class="cat-chip">디지털·가계부</span>
+          <h3>마플샵 · 단단콩의취향공방</h3>
+          <p>폰케이스·후드티·모찌 굿즈. 주문하면 바로 제작에 들어가요.</p>
+        </a>
+        <div class="foot">
+          <span class="price">24종 판매중</span>
+          <span class="src">마플샵</span>
+          <button class="copy" type="button" data-url="https://marpple.shop/kr/dandankong_shop" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="digital" data-search="단단한 지원금 15초 놓치기 쉬운 지원금·환급금을 15초로 정리해요. 매일 한 편. 지원금 유튜브 환급 숏츠 유튜브">
+        
+        <a class="card-main" href="https://www.youtube.com/@dandan_support15" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.11</span>
+          <span class="cat-chip">디지털·가계부</span>
+          <h3>단단한 지원금 15초</h3>
+          <p>놓치기 쉬운 지원금·환급금을 15초로 정리해요. 매일 한 편.</p>
+        </a>
+        <div class="foot">
+          <span class="price">유튜브 채널</span>
+          <span class="src">유튜브</span>
+          <button class="copy" type="button" data-url="https://www.youtube.com/@dandan_support15" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="digital" data-search="내 링크 한 번에 모아 보기 블로그·스토어·판매채널을 한 페이지에 정리해 뒀어요. 인포크 링크허브 sns 인포크">
+        
+        <a class="card-main" href="https://link.inpock.co.kr/dandankong" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.12</span>
+          <span class="cat-chip">디지털·가계부</span>
+          <h3>내 링크 한 번에 모아 보기</h3>
+          <p>블로그·스토어·판매채널을 한 페이지에 정리해 뒀어요.</p>
+        </a>
+        <div class="foot">
+          <span class="price">링크 허브</span>
+          <span class="src">인포크</span>
+          <button class="copy" type="button" data-url="https://link.inpock.co.kr/dandankong" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="item" data-search="바이오더마 아토덤 립스틱 1+1 겨울 입술 각질엔 이거. 끈적임 적고 번들거림도 덜해요. 립밤 립스틱 바이오더마 겨울 입술 올리브영">
+        
+        <a class="card-main" href="https://oy.run/c6rYRwFuYvmwRn" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.13</span>
+          <span class="cat-chip">10초 꿀템</span>
+          <h3>바이오더마 아토덤 립스틱 1+1</h3>
+          <p>겨울 입술 각질엔 이거. 끈적임 적고 번들거림도 덜해요.</p>
+        </a>
+        <div class="foot">
+          <span class="price">12,100원</span>
+          <span class="src">올리브영</span>
+          <button class="copy" type="button" data-url="https://oy.run/c6rYRwFuYvmwRn" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="item" data-search="비욘드 클래식 핸드크림 100ml 4종 살냄새 난다는 그 핸드크림. 네 개 들이로 이 가격이면 충분해요. 핸드크림 비욘드 살냄새 올리브영">
+        
+        <a class="card-main" href="https://oy.run/nARD7cbu2B8ls6" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.14</span>
+          <span class="cat-chip">10초 꿀템</span>
+          <h3>비욘드 클래식 핸드크림 100ml 4종</h3>
+          <p>살냄새 난다는 그 핸드크림. 네 개 들이로 이 가격이면 충분해요.</p>
+        </a>
+        <div class="foot">
+          <span class="price">7,400원</span>
+          <span class="src">올리브영</span>
+          <button class="copy" type="button" data-url="https://oy.run/nARD7cbu2B8ls6" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="item" data-search="어노브 딥 데미지 리페어 헤어 마스크 더블 상한 머리카락 정리할 때 가장 먼저 찾는 마스크예요. 헤어마스크 어노브 손상모 머리카락 올리브영">
+        
+        <a class="card-main" href="https://oy.run/v11Ucwm1SieDx5" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.15</span>
+          <span class="cat-chip">10초 꿀템</span>
+          <h3>어노브 딥 데미지 리페어 헤어 마스크 더블</h3>
+          <p>상한 머리카락 정리할 때 가장 먼저 찾는 마스크예요.</p>
+        </a>
+        <div class="foot">
+          <span class="price">29,800원</span>
+          <span class="src">올리브영</span>
+          <button class="copy" type="button" data-url="https://oy.run/v11Ucwm1SieDx5" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="item" data-search="에스트라 아토베리어365 크림 80ml 더블 건조할 때 무조건 이거. 두 개 묶음이 제일 싸요. 크림 에스트라 아토베리어 보습 건조 올리브영">
+        
+        <a class="card-main" href="https://oy.run/c2ORSI1PsDvwxX" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.16</span>
+          <span class="cat-chip">10초 꿀템</span>
+          <h3>에스트라 아토베리어365 크림 80ml 더블</h3>
+          <p>건조할 때 무조건 이거. 두 개 묶음이 제일 싸요.</p>
+        </a>
+        <div class="foot">
+          <span class="price">44,500원</span>
+          <span class="src">올리브영</span>
+          <button class="copy" type="button" data-url="https://oy.run/c2ORSI1PsDvwxX" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="item" data-search="펨프레쉬 여성청결제 250ml 2종 택1 순한 걸로 바꾸고 싶을 때. 향 두 가지 중에 고르면 돼요. 여성청결제 펨프레쉬 이너케어 올리브영">
+        
+        <a class="card-main" href="https://oy.run/j8fIEpwdnBkeRg" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.17</span>
+          <span class="cat-chip">10초 꿀템</span>
+          <h3>펨프레쉬 여성청결제 250ml 2종 택1</h3>
+          <p>순한 걸로 바꾸고 싶을 때. 향 두 가지 중에 고르면 돼요.</p>
+        </a>
+        <div class="foot">
+          <span class="price">8,910원</span>
+          <span class="src">올리브영</span>
+          <button class="copy" type="button" data-url="https://oy.run/j8fIEpwdnBkeRg" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="item" data-search="미닉 딥 클린 클레이 모공 클렌저 150ml 코 옆 모공 신경 쓰일 때 쓰는 클레이 클렌저예요. 클렌저 모공 미닉 클레이 올리브영">
+        
+        <a class="card-main" href="https://oy.run/lk1TGATm1rkh3J" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.18</span>
+          <span class="cat-chip">10초 꿀템</span>
+          <h3>미닉 딥 클린 클레이 모공 클렌저 150ml</h3>
+          <p>코 옆 모공 신경 쓰일 때 쓰는 클레이 클렌저예요.</p>
+        </a>
+        <div class="foot">
+          <span class="price">17,000원</span>
+          <span class="src">올리브영</span>
+          <button class="copy" type="button" data-url="https://oy.run/lk1TGATm1rkh3J" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="item" data-search="비레디 트루톤 커버로션 24h 40ml 파운데이션 부담스러울 때 한 겹. 톤만 정리돼요. 커버로션 비레디 톤업 메이크업 올리브영">
+        
+        <a class="card-main" href="https://oy.run/Gq4qdcgfNsXP5M" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.19</span>
+          <span class="cat-chip">10초 꿀템</span>
+          <h3>비레디 트루톤 커버로션 24H 40ml</h3>
+          <p>파운데이션 부담스러울 때 한 겹. 톤만 정리돼요.</p>
+        </a>
+        <div class="foot">
+          <span class="price">27,900원</span>
+          <span class="src">올리브영</span>
+          <button class="copy" type="button" data-url="https://oy.run/Gq4qdcgfNsXP5M" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="item" data-search="포엘리에 이너퍼퓸 미스트 20ml 3종 여름철 찝찝함 잡는 쿨링 케어. 향이 가볍게 남아요. 이너퍼퓸 미스트 포엘리에 쿨링 올리브영">
+        
+        <a class="card-main" href="https://oy.run/jGk1TewUFbFTPl" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.20</span>
+          <span class="cat-chip">10초 꿀템</span>
+          <h3>포엘리에 이너퍼퓸 미스트 20ml 3종</h3>
+          <p>여름철 찝찝함 잡는 쿨링 케어. 향이 가볍게 남아요.</p>
+        </a>
+        <div class="foot">
+          <span class="price">15,900원</span>
+          <span class="src">올리브영</span>
+          <button class="copy" type="button" data-url="https://oy.run/jGk1TewUFbFTPl" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="item" data-search="트리코닉스 탈모완화 볼륨 샴푸 500ml 뿌리 볼륨 살리고 싶을 때. 두피 케어까지 같이 돼요. 샴푸 트리코닉스 탈모 볼륨 두피 올리브영">
+        
+        <a class="card-main" href="https://oy.run/WfqiUB84YUK8pK" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.21</span>
+          <span class="cat-chip">10초 꿀템</span>
+          <h3>트리코닉스 탈모완화 볼륨 샴푸 500ml</h3>
+          <p>뿌리 볼륨 살리고 싶을 때. 두피 케어까지 같이 돼요.</p>
+        </a>
+        <div class="foot">
+          <span class="price">29,600원</span>
+          <span class="src">올리브영</span>
+          <button class="copy" type="button" data-url="https://oy.run/WfqiUB84YUK8pK" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="item" data-search="유시몰 퍼플 화이트닝 치약 기획 106g 커피 얼룩 신경 쓰이면 퍼플 치약. 미니 혀클리너까지 와요. 치약 유시몰 화이트닝 미백 올리브영">
+        
+        <a class="card-main" href="https://oy.run/bec1C14wtUl6MT" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.22</span>
+          <span class="cat-chip">10초 꿀템</span>
+          <h3>유시몰 퍼플 화이트닝 치약 기획 106g</h3>
+          <p>커피 얼룩 신경 쓰이면 퍼플 치약. 미니 혀클리너까지 와요.</p>
+        </a>
+        <div class="foot">
+          <span class="price">13,900원</span>
+          <span class="src">올리브영</span>
+          <button class="copy" type="button" data-url="https://oy.run/bec1C14wtUl6MT" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="item" data-search="퓨리븐 퍼플 가루 치약 40g 기획 가루 치약 처음이면 이걸로. 30g 리필까지 붙은 구성이에요. 가루치약 퓨리븐 미백 치아 올리브영">
+        
+        <a class="card-main" href="https://oy.run/i8ZfmaFfFjN4jO" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.23</span>
+          <span class="cat-chip">10초 꿀템</span>
+          <h3>퓨리븐 퍼플 가루 치약 40g 기획</h3>
+          <p>가루 치약 처음이면 이걸로. 30g 리필까지 붙은 구성이에요.</p>
+        </a>
+        <div class="foot">
+          <span class="price">28,800원</span>
+          <span class="src">올리브영</span>
+          <button class="copy" type="button" data-url="https://oy.run/i8ZfmaFfFjN4jO" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="item" data-search="메디온 락토리메디 레이디스 카밍크림 15ml 이너케어 라인 중에 데일리로 쓰기 좋은 카밍크림이에요. 메디온 이너케어 카밍크림 올리브영">
+        
+        <a class="card-main" href="https://oy.run/ZsvFtG2tPRkCuS" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.24</span>
+          <span class="cat-chip">10초 꿀템</span>
+          <h3>메디온 락토리메디 레이디스 카밍크림 15ml</h3>
+          <p>이너케어 라인 중에 데일리로 쓰기 좋은 카밍크림이에요.</p>
+        </a>
+        <div class="foot">
+          <span class="price">29,600원</span>
+          <span class="src">올리브영</span>
+          <button class="copy" type="button" data-url="https://oy.run/ZsvFtG2tPRkCuS" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="item" data-search="수뜰리에 퍼퓸 고체 탈취제 310g 2개 화장실·신발장 냄새 잡는 고체 탈취제. 두 개 들이예요. 탈취제 고체 수뜰리에 냄새 토스쇼핑">
+        
+        <a class="card-main" href="https://toss.shopping/_m/T5XMMYUh" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.25</span>
+          <span class="cat-chip">10초 꿀템</span>
+          <h3>수뜰리에 퍼퓸 고체 탈취제 310g 2개</h3>
+          <p>화장실·신발장 냄새 잡는 고체 탈취제. 두 개 들이예요.</p>
+        </a>
+        <div class="foot">
+          <span class="price">9,900원</span>
+          <span class="src">토스쇼핑</span>
+          <button class="copy" type="button" data-url="https://toss.shopping/_m/T5XMMYUh" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="item" data-search="스페시핏 곰팡이 제거제 500ml 2개 욕실 실리콘 곰팡이에. 두 통이면 겨울 한 철은 버텨요. 곰팡이제거 욕실 청소 스페시핏 토스쇼핑">
+        
+        <a class="card-main" href="https://toss.shopping/_m/TK6SZmpu" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.26</span>
+          <span class="cat-chip">10초 꿀템</span>
+          <h3>스페시핏 곰팡이 제거제 500ml 2개</h3>
+          <p>욕실 실리콘 곰팡이에. 두 통이면 겨울 한 철은 버텨요.</p>
+        </a>
+        <div class="foot">
+          <span class="price">7,600원</span>
+          <span class="src">토스쇼핑</span>
+          <button class="copy" type="button" data-url="https://toss.shopping/_m/TK6SZmpu" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="item" data-search="미생물 배수구 냄새 제거제 1,000ml 세면대·싱크대 냄새 올라올 때. 한 통이면 오래 써요. 배수구 냄새 제거 세면대 싱크대 토스쇼핑">
+        
+        <a class="card-main" href="https://toss.shopping/_m/JHJWWD8D" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.27</span>
+          <span class="cat-chip">10초 꿀템</span>
+          <h3>미생물 배수구 냄새 제거제 1,000ml</h3>
+          <p>세면대·싱크대 냄새 올라올 때. 한 통이면 오래 써요.</p>
+        </a>
+        <div class="foot">
+          <span class="price">6,600원</span>
+          <span class="src">토스쇼핑</span>
+          <button class="copy" type="button" data-url="https://toss.shopping/_m/JHJWWD8D" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="item" data-search="10초 꿀템 검증소 사기 전에 10초만 보고 결정하는 채널. 매일 두 번 올라와요. 꿀템 유튜브 숏츠 리뷰 유튜브">
+        
+        <a class="card-main" href="https://www.youtube.com/@10sec_item" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.28</span>
+          <span class="cat-chip">10초 꿀템</span>
+          <h3>10초 꿀템 검증소</h3>
+          <p>사기 전에 10초만 보고 결정하는 채널. 매일 두 번 올라와요.</p>
+        </a>
+        <div class="foot">
+          <span class="price">유튜브 채널</span>
+          <span class="src">유튜브</span>
+          <button class="copy" type="button" data-url="https://www.youtube.com/@10sec_item" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="stay" data-search="연말 온천 숙소 3곳 (아산 · 수안보 · 부산) 연말에 몸 녹이기 좋은 온천 숙소만 골랐어요. 온천 숙소 호캉스 연말 여행 유튜브 · 오늘의 숙소 특가">
+        <span class="badge">NEW</span>
+        <a class="card-main" href="https://youtube.com/shorts/lIl1I0qoF_4" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.29</span>
+          <span class="cat-chip">숙소·여행</span>
+          <h3>연말 온천 숙소 3곳 (아산 · 수안보 · 부산)</h3>
+          <p>연말에 몸 녹이기 좋은 온천 숙소만 골랐어요.</p>
+        </a>
+        <div class="foot">
+          <span class="price">영상 14초</span>
+          <span class="src">유튜브 · 오늘의 숙소 특가</span>
+          <button class="copy" type="button" data-url="https://youtube.com/shorts/lIl1I0qoF_4" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="stay" data-search="새해 첫날 해맞이 숙소 3곳 (강릉 · 포항 · 태안) 1월 1일 일출 보기 좋은 바닷가 숙소 위주로 담았어요. 해맞이 일출 숙소 새해 여행 유튜브 · 오늘의 숙소 특가">
+        
+        <a class="card-main" href="https://youtube.com/shorts/uNPziOjIBT0" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.30</span>
+          <span class="cat-chip">숙소·여행</span>
+          <h3>새해 첫날 해맞이 숙소 3곳 (강릉 · 포항 · 태안)</h3>
+          <p>1월 1일 일출 보기 좋은 바닷가 숙소 위주로 담았어요.</p>
+        </a>
+        <div class="foot">
+          <span class="price">영상 13초</span>
+          <span class="src">유튜브 · 오늘의 숙소 특가</span>
+          <button class="copy" type="button" data-url="https://youtube.com/shorts/uNPziOjIBT0" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="stay" data-search="연말 가성비 감성 펜션 · 풀빌라 3곳 가평·양양·태안. 연말인데 가격 안 터지는 곳만 골랐어요. 펜션 풀빌라 가평 양양 태안 여행 유튜브 · 오늘의 숙소 특가">
+        
+        <a class="card-main" href="https://youtube.com/shorts/HIErLM8Y9e8" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.31</span>
+          <span class="cat-chip">숙소·여행</span>
+          <h3>연말 가성비 감성 펜션 · 풀빌라 3곳</h3>
+          <p>가평·양양·태안. 연말인데 가격 안 터지는 곳만 골랐어요.</p>
+        </a>
+        <div class="foot">
+          <span class="price">영상 14초</span>
+          <span class="src">유튜브 · 오늘의 숙소 특가</span>
+          <button class="copy" type="button" data-url="https://youtube.com/shorts/HIErLM8Y9e8" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="stay" data-search="12월 주말 겨울 호캉스 · 스파룸 주말에 그냥 쉬러 가기 좋은 스파 있는 방이에요. 호캉스 스파 주말 여행 유튜브 · 오늘의 숙소 특가">
+        
+        <a class="card-main" href="https://youtube.com/shorts/zhabqcoCqQE" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.32</span>
+          <span class="cat-chip">숙소·여행</span>
+          <h3>12월 주말 겨울 호캉스 · 스파룸</h3>
+          <p>주말에 그냥 쉬러 가기 좋은 스파 있는 방이에요.</p>
+        </a>
+        <div class="foot">
+          <span class="price">영상 12초</span>
+          <span class="src">유튜브 · 오늘의 숙소 특가</span>
+          <button class="copy" type="button" data-url="https://youtube.com/shorts/zhabqcoCqQE" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="stay" data-search="오늘의 숙소 특가 매일 저녁, 그날 기준으로 싼 숙소만 올려요. 가격은 영상 기준일 확인! 숙소 특가 유튜브 여행 유튜브">
+        
+        <a class="card-main" href="https://www.youtube.com/@today_stay_deal" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.33</span>
+          <span class="cat-chip">숙소·여행</span>
+          <h3>오늘의 숙소 특가</h3>
+          <p>매일 저녁, 그날 기준으로 싼 숙소만 올려요. 가격은 영상 기준일 확인!</p>
+        </a>
+        <div class="foot">
+          <span class="price">유튜브 채널</span>
+          <span class="src">유튜브</span>
+          <button class="copy" type="button" data-url="https://www.youtube.com/@today_stay_deal" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="recipe" data-search="전자레인지 3분 콘치즈 토스트 재료 4개, 3분. 아침에 제일 자주 만드는 조합이에요. 레시피 토스트 콘치즈 자취 요리 유튜브 · 자취생 3분 레시피">
+        <span class="badge">NEW</span>
+        <a class="card-main" href="https://youtube.com/shorts/EqtDTBkEeaQ" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.34</span>
+          <span class="cat-chip">자취 레시피</span>
+          <h3>전자레인지 3분 콘치즈 토스트</h3>
+          <p>재료 4개, 3분. 아침에 제일 자주 만드는 조합이에요.</p>
+        </a>
+        <div class="foot">
+          <span class="price">영상 16초</span>
+          <span class="src">유튜브 · 자취생 3분 레시피</span>
+          <button class="copy" type="button" data-url="https://youtube.com/shorts/EqtDTBkEeaQ" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="recipe" data-search="전자레인지 3분 콘치즈밥 밥에 콘치즈만 올리면 끝. 야식으로도 좋아요. 레시피 콘치즈밥 자취 야식 유튜브 · 자취생 3분 레시피">
+        
+        <a class="card-main" href="https://youtube.com/shorts/hJ8lZbJ-ZxE" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.35</span>
+          <span class="cat-chip">자취 레시피</span>
+          <h3>전자레인지 3분 콘치즈밥</h3>
+          <p>밥에 콘치즈만 올리면 끝. 야식으로도 좋아요.</p>
+        </a>
+        <div class="foot">
+          <span class="price">영상 16초</span>
+          <span class="src">유튜브 · 자취생 3분 레시피</span>
+          <button class="copy" type="button" data-url="https://youtube.com/shorts/hJ8lZbJ-ZxE" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="recipe" data-search="전자레인지 3분 참치마요 덮밥 참치·마요·간장 세 개면 되는 한 끼예요. 레시피 참치마요 덮밥 자취 유튜브 · 자취생 3분 레시피">
+        
+        <a class="card-main" href="https://youtube.com/shorts/0WBhkX2Prb4" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.36</span>
+          <span class="cat-chip">자취 레시피</span>
+          <h3>전자레인지 3분 참치마요 덮밥</h3>
+          <p>참치·마요·간장 세 개면 되는 한 끼예요.</p>
+        </a>
+        <div class="foot">
+          <span class="price">영상 15초</span>
+          <span class="src">유튜브 · 자취생 3분 레시피</span>
+          <button class="copy" type="button" data-url="https://youtube.com/shorts/0WBhkX2Prb4" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="recipe" data-search="전자레인지 3분 토마토 파스타 냄비 없이 전자레인지로. 설거지도 줄어요. 레시피 파스타 토마토 자취 유튜브 · 자취생 3분 레시피">
+        
+        <a class="card-main" href="https://youtube.com/shorts/YuTO_gWDWgo" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.37</span>
+          <span class="cat-chip">자취 레시피</span>
+          <h3>전자레인지 3분 토마토 파스타</h3>
+          <p>냄비 없이 전자레인지로. 설거지도 줄어요.</p>
+        </a>
+        <div class="foot">
+          <span class="price">영상 14초</span>
+          <span class="src">유튜브 · 자취생 3분 레시피</span>
+          <button class="copy" type="button" data-url="https://youtube.com/shorts/YuTO_gWDWgo" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="recipe" data-search="자취생 3분 레시피 재료 4개 이하, 3분 안에 끝나는 자취 요리만 올려요. 레시피 자취 요리 유튜브 유튜브">
+        
+        <a class="card-main" href="https://www.youtube.com/@jachwi_3min" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.38</span>
+          <span class="cat-chip">자취 레시피</span>
+          <h3>자취생 3분 레시피</h3>
+          <p>재료 4개 이하, 3분 안에 끝나는 자취 요리만 올려요.</p>
+        </a>
+        <div class="foot">
+          <span class="price">유튜브 채널</span>
+          <span class="src">유튜브</span>
+          <button class="copy" type="button" data-url="https://www.youtube.com/@jachwi_3min" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="tool" data-search="달빛콩 타로 · 오늘의 운세 카드 5장 중 1장을 뒤집으면 총운·재물운·연애운이 나와요. 타로 운세 무료 재물운 연애운 웹툴 · 직접 만든 페이지">
+        <span class="badge">NEW</span>
+        <a class="card-main" href="https://dandankong95.github.io/dandan-tarot/" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.39</span>
+          <span class="cat-chip">웹툴·타로</span>
+          <h3>달빛콩 타로 · 오늘의 운세</h3>
+          <p>카드 5장 중 1장을 뒤집으면 총운·재물운·연애운이 나와요.</p>
+        </a>
+        <div class="foot">
+          <span class="price">무료</span>
+          <span class="src">웹툴 · 직접 만든 페이지</span>
+          <button class="copy" type="button" data-url="https://dandankong95.github.io/dandan-tarot/" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="tool" data-search="2027 정미년 내 재물운 테스트 30초 문항으로 2027년 돈 흐름을 확인해요. 재물운 2027 운세 테스트 무료 웹툴">
+        
+        <a class="card-main" href="https://dandankong95.github.io/dandan-2027-luck/" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.40</span>
+          <span class="cat-chip">웹툴·타로</span>
+          <h3>2027 정미년 내 재물운 테스트</h3>
+          <p>30초 문항으로 2027년 돈 흐름을 확인해요.</p>
+        </a>
+        <div class="foot">
+          <span class="price">무료</span>
+          <span class="src">웹툴</span>
+          <button class="copy" type="button" data-url="https://dandankong95.github.io/dandan-2027-luck/" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="tool" data-search="연말정산 카드 25% 계산기 카드 황금비율과 월급 실수령액을 12월에 맞춰 계산해요. 연말정산 카드 계산기 실수령액 웹툴">
+        
+        <a class="card-main" href="https://dandankong95.github.io/dandan-money-calc/" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.41</span>
+          <span class="cat-chip">웹툴·타로</span>
+          <h3>연말정산 카드 25% 계산기</h3>
+          <p>카드 황금비율과 월급 실수령액을 12월에 맞춰 계산해요.</p>
+        </a>
+        <div class="foot">
+          <span class="price">무료</span>
+          <span class="src">웹툴</span>
+          <button class="copy" type="button" data-url="https://dandankong95.github.io/dandan-money-calc/" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="tool" data-search="자취·생활 지원금 체크기 내 조건으로 받을 수 있는 지원금 후보 9종을 뽑아 줘요. 지원금 체크 자취 생활 무료 웹툴">
+        
+        <a class="card-main" href="https://dandankong95.github.io/dandan-support/" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.42</span>
+          <span class="cat-chip">웹툴·타로</span>
+          <h3>자취·생활 지원금 체크기</h3>
+          <p>내 조건으로 받을 수 있는 지원금 후보 9종을 뽑아 줘요.</p>
+        </a>
+        <div class="foot">
+          <span class="price">무료</span>
+          <span class="src">웹툴</span>
+          <button class="copy" type="button" data-url="https://dandankong95.github.io/dandan-support/" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="tool" data-search="오늘 뭐 먹지? 메뉴 룰렛 메뉴 못 고를 때 돌려 보세요. 냉장고 재료로도 찾아 줘요. 메뉴 룰렛 냉장고 레시피 무료 웹툴">
+        
+        <a class="card-main" href="https://dandankong95.github.io/dandan-what-to-eat/" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.43</span>
+          <span class="cat-chip">웹툴·타로</span>
+          <h3>오늘 뭐 먹지? 메뉴 룰렛</h3>
+          <p>메뉴 못 고를 때 돌려 보세요. 냉장고 재료로도 찾아 줘요.</p>
+        </a>
+        <div class="foot">
+          <span class="price">무료</span>
+          <span class="src">웹툴</span>
+          <button class="copy" type="button" data-url="https://dandankong95.github.io/dandan-what-to-eat/" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="tool" data-search="무지출 저금통 · 30일 챌린지 참은 커피값·배달값을 눌러서 모으는 저금통이에요. 무지출 저금통 챌린지 절약 웹툴">
+        
+        <a class="card-main" href="https://dandankong95.github.io/dandan-nospend/" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.44</span>
+          <span class="cat-chip">웹툴·타로</span>
+          <h3>무지출 저금통 · 30일 챌린지</h3>
+          <p>참은 커피값·배달값을 눌러서 모으는 저금통이에요.</p>
+        </a>
+        <div class="foot">
+          <span class="price">무료</span>
+          <span class="src">웹툴</span>
+          <button class="copy" type="button" data-url="https://dandankong95.github.io/dandan-nospend/" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="tool" data-search="내 소비 mbti 테스트 12문항으로 소비 성향과 2027년 돈 모으는 법을 알려 줘요. 소비 mbti 테스트 돈관리 웹툴">
+        
+        <a class="card-main" href="https://dandankong95.github.io/dandan-spend-mbti/" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.45</span>
+          <span class="cat-chip">웹툴·타로</span>
+          <h3>내 소비 MBTI 테스트</h3>
+          <p>12문항으로 소비 성향과 2027년 돈 모으는 법을 알려 줘요.</p>
+        </a>
+        <div class="foot">
+          <span class="price">무료</span>
+          <span class="src">웹툴</span>
+          <button class="copy" type="button" data-url="https://dandankong95.github.io/dandan-spend-mbti/" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="tool" data-search="자취방 복비 계산 &amp; 사기 체크 법정 중개보수와 계약 전 사기 체크 52개를 한 번에. 복비 중개보수 전세 사기 체크 웹툴">
+        
+        <a class="card-main" href="https://dandankong95.github.io/dandan-house-check/" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.46</span>
+          <span class="cat-chip">웹툴·타로</span>
+          <h3>자취방 복비 계산 &amp; 사기 체크</h3>
+          <p>법정 중개보수와 계약 전 사기 체크 52개를 한 번에.</p>
+        </a>
+        <div class="foot">
+          <span class="price">무료</span>
+          <span class="src">웹툴</span>
+          <button class="copy" type="button" data-url="https://dandankong95.github.io/dandan-house-check/" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="tool" data-search="화장대 유통기한 수첩 개봉일만 넣으면 사용기한 d-day를 세어 줘요. 화장품 유통기한 pao 뷰티 웹툴">
+        
+        <a class="card-main" href="https://dandankong95.github.io/dandan-vanity/" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.47</span>
+          <span class="cat-chip">웹툴·타로</span>
+          <h3>화장대 유통기한 수첩</h3>
+          <p>개봉일만 넣으면 사용기한 D-day를 세어 줘요.</p>
+        </a>
+        <div class="foot">
+          <span class="price">무료</span>
+          <span class="src">웹툴</span>
+          <button class="copy" type="button" data-url="https://dandankong95.github.io/dandan-vanity/" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="tool" data-search="커플 문답 · 디데이 · 데이트 빙고 100일·기념일 자동 계산에 질문 50선까지. 커플 디데이 기념일 문답 웹툴">
+        
+        <a class="card-main" href="https://dandankong95.github.io/dandan-couple-app/" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.48</span>
+          <span class="cat-chip">웹툴·타로</span>
+          <h3>커플 문답 · 디데이 · 데이트 빙고</h3>
+          <p>100일·기념일 자동 계산에 질문 50선까지.</p>
+        </a>
+        <div class="foot">
+          <span class="price">무료</span>
+          <span class="src">웹툴</span>
+          <button class="copy" type="button" data-url="https://dandankong95.github.io/dandan-couple-app/" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+      <article class="card" data-cat="tool" data-search="달빛콩 타로 매일 저녁 오늘의 운세를 카드로 한 장씩 풀어요. 타로 유튜브 운세 숏츠 유튜브">
+        
+        <a class="card-main" href="https://www.youtube.com/@dalbit_tarot_lab" target="_blank" rel="noopener noreferrer">
+          <span class="no">No.49</span>
+          <span class="cat-chip">웹툴·타로</span>
+          <h3>달빛콩 타로</h3>
+          <p>매일 저녁 오늘의 운세를 카드로 한 장씩 풀어요.</p>
+        </a>
+        <div class="foot">
+          <span class="price">유튜브 채널</span>
+          <span class="src">유튜브</span>
+          <button class="copy" type="button" data-url="https://www.youtube.com/@dalbit_tarot_lab" aria-label="링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h9v9H9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4V4h11v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>링크 복사</span>
+          </button>
+        </div>
+      </article>
+    </div>
+    <div class="empty" id="empty">
+      <strong>아직 안 담은 것 같아요</strong>
+      다른 말로 찾아보거나 <b>전체</b>로 돌아가 볼까요?
+    </div>
+  </main>
+
+  <footer>
+    <section>
+      <h2>제휴 · 판매 링크 안내</h2>
+      이 페이지에는 제휴·판매 링크가 들어 있어요. 링크를 거쳐 구매가 이루어지면 일정액의 수수료를 받을 수 있고, 구매 가격은 달라지지 않아요.<br>
+      · 올리브영 — 쇼핑 큐레이터 활동의 일환으로, 구매가 발생할 경우 일정액의 수수료를 제공받습니다.<br>
+      · 토스쇼핑 — 쉐어링크 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다.<br>
+      · 스마트스토어·크몽·래피드·마플샵 — 직접 판매하는 상품·서비스예요.
+    </section>
+    <section>
+      <h2>가격과 재고</h2>
+      적어 둔 가격은 <b>2026년 12월 8일 확인 기준</b>이에요. 판매처 사정으로 바뀔 수 있으니, 링크를 눌렀을 때 보이는 가격이 우선이에요. 숙소·꿀템 영상은 기준일과 가격 변동 안내를 함께 봐 주세요.
+    </section>
+    <section>
+      <h2>개인정보</h2>
+      이 페이지는 개인정보를 저장하지 않아요. 검색어와 탭 선택은 브라우저 안에서만 쓰이고 어디로도 보내지 않아요. 로그인도, 결제 정보 입력도 없어요.
+    </section>
+    <p class="fine"><span class="mark">✦</span> 단단콩 · 아틀리에 달빛 · 2026</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">링크를 복사했어요</div>
+
+<script>
+(function () {
+  var grid = document.getElementById('grid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var q = document.getElementById('q');
+  var countEl = document.getElementById('count');
+  var empty = document.getElementById('empty');
+  var toast = document.getElementById('toast');
+  var total = cards.length;
+  var active = 'all';
+
+  function apply() {
+    var term = (q.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function (c) {
+      var okCat = active === 'all' || c.getAttribute('data-cat') === active;
+      var okTerm = !term || c.getAttribute('data-search').indexOf(term) !== -1;
+      var show = okCat && okTerm;
+      c.classList.toggle('hide', !show);
+      if (show) shown++;
+    });
+    countEl.innerHTML = '<b>' + shown + '</b>개' + (shown === total ? '' : ' / ' + total);
+    empty.classList.toggle('show', shown === 0);
+  }
+
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x) { x.classList.remove('on'); });
+      t.classList.add('on');
+      active = t.getAttribute('data-filter');
+      apply();
+    });
+  });
+
+  q.addEventListener('input', apply);
+
+  var timer;
+  function say(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(function () { toast.classList.remove('show'); }, 1800);
+  }
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  grid.addEventListener('click', function (ev) {
+    var btn = ev.target.closest('.copy');
+    if (!btn) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    var url = btn.getAttribute('data-url');
+    var done = function () {
+      btn.classList.add('done');
+      var label = btn.querySelector('span');
+      var old = label.textContent;
+      label.textContent = '복사됨';
+      say('링크를 복사했어요');
+      setTimeout(function () { btn.classList.remove('done'); label.textContent = old; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, function () {
+        if (legacyCopy(url)) done(); else say('복사가 안 되면 카드를 길게 눌러 주세요');
+      });
+    } else if (legacyCopy(url)) {
+      done();
+    } else {
+      say('복사가 안 되면 카드를 길게 눌러 주세요');
+    }
+  });
+
+  apply();
+})();
+</script>
+</body>
+</html>
