@@ -640,7 +640,7 @@ footer .mark {{ color: var(--gold); }}
   </footer>
 </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite">링크를 복사했어요</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function () {{
