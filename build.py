@@ -219,6 +219,7 @@ ITEMS = [
 CATS = [
     ("all", "전체"),
     ("babypin", "아기핀"),
+    ("jachwi", "자취꿀템"),
     ("digital", "디지털·가계부"),
     ("item", "10초 꿀템"),
     ("stay", "숙소·여행"),
@@ -247,8 +248,31 @@ BABYPIN = [
          desc="리본·꽃자수·코사지까지 9종을 라벤더·그레이·크림으로 맞춘 선물박스. 정가 25,900원에서 내려온 가격이에요. KC인증(3세 이상).",
          tags="아기핀 헤어핀선물세트 출산선물 돌선물 라일락 미미모 유아액세서리"),
 ]
-# 아기핀은 맨 앞에 보이게 한다(인스타 프로필 링크에서 '아기핀' 탭으로 바로 들어오므로).
-ITEMS = BABYPIN + ITEMS
+# ── 자취꿀템 큐레이션 (2026-12-09 오픈) ───────────────────────────────
+# 아기핀과 같은 형식. sponsored=True면 rel에 sponsored가 붙고, img/note를 넣으면 카드에 사진·안내가 붙는다.
+# 이미지는 assets/에 원본 그대로(경로 규칙은 avatar.jpg와 동일, 별도 리사이즈 없음).
+JACHWI = [
+    dict(cat="jachwi", title="키친아트 라팔 라면 멀티포트 1L 블랙 (KK-550MH)", price="14,400원",
+         src="쿠팡 파트너스", url="https://link.coupang.com/a/jloowWqdxI", badge="NEW", sponsored=True,
+         img="assets/jachwi-multipot.jpg", imgw=640, img_alt="키친아트 라팔 라면 멀티포트 1L 블랙",
+         desc="가스레인지 없이 라면·커피 한 번에. 1만원대, 리뷰 1,500개",
+         note="가격은 쿠팡에서 확인",
+         tags="멀티포트 전기포트 라면포트 커피포트 자취 꿀템 키친아트 라팔 1L"),
+    dict(cat="jachwi", title="두리펀 엘린 특대형 빨래건조대 6단", price="24,900원",
+         src="쿠팡 파트너스", url="https://link.coupang.com/a/jloqYyTWbQ", badge="NEW", sponsored=True,
+         img="assets/jachwi-rack.jpg", imgw=640, img_alt="두리펀 엘린 특대형 빨래건조대 6단",
+         desc="건조기 없는 원룸 1순위. 6단 확장, 리뷰 3만 6천 개",
+         note="가격은 쿠팡에서 확인",
+         tags="빨래건조대 대형건조대 6단 원룸 자취 꿀템 두리펀 엘린"),
+    dict(cat="jachwi", title="홈플래닛 핸디형 스탠드 스팀다리미 (MW-801)", price="26,990원",
+         src="쿠팡 파트너스", url="https://link.coupang.com/a/jlosV8TAo8", badge="NEW", sponsored=True,
+         img="assets/jachwi-steamer.png", imgw=1080, img_alt="홈플래닛 핸디형 스탠드 스팀다리미",
+         desc="다리미판 놓을 자리 없을 때. 핸디·스탠드 겸용, 리뷰 5만 3천 개",
+         note="가격은 쿠팡에서 확인",
+         tags="스팀다리미 핸디형 스탠드형 다리미 원룸 자취 꿀템 홈플래닛"),
+]
+# 아기핀은 인스타 프로필 링크에서 바로 들어오므로 맨 앞, 자취꿀템은 그다음.
+ITEMS = BABYPIN + JACHWI + ITEMS
 
 e = html.escape
 
@@ -256,13 +280,18 @@ e = html.escape
 def card(i, it):
     no = f"{i:02d}"
     badge = f'<span class="badge">{e(it["badge"])}</span>' if it.get("badge") else ""
+    rel = "noopener noreferrer sponsored" if it.get("sponsored") else "noopener noreferrer"
+    w = it.get("imgw", 640)
+    thumb = (f'\n          <span class="thumb"><img src="{e(it["img"])}" alt="{e(it.get("img_alt", it["title"]))}"'
+             f' width="{w}" height="{w}" loading="lazy" decoding="async"></span>') if it.get("img") else ""
+    note = f'\n          <p class="note">{e(it["note"])}</p>' if it.get("note") else ""
     return f"""      <article class="card" data-cat="{it['cat']}" data-search="{e((it['title'] + ' ' + it['desc'] + ' ' + it['tags'] + ' ' + it['src']).lower())}">
         {badge}
-        <a class="card-main" href="{e(it['url'])}" target="_blank" rel="noopener noreferrer">
+        <a class="card-main" href="{e(it['url'])}" target="_blank" rel="{rel}">{thumb}
           <span class="no">No.{no}</span>
           <span class="cat-chip">{e(CATLABEL[it['cat']])}</span>
           <h3>{e(it['title'])}</h3>
-          <p>{e(it['desc'])}</p>
+          <p>{e(it['desc'])}</p>{note}
         </a>
         <div class="foot">
           <span class="price">{e(it['price'])}</span>
@@ -290,9 +319,9 @@ HTML = f"""<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>단단콩 픽 · 놓치면 아쉬운 것만</title>
-<meta name="description" content="단단콩이 직접 써보고 만든 것만 골라 담은 큐레이션. 아기핀·가계부·꿀템·숙소·자취 레시피·웹툴을 한 페이지에.">
+<meta name="description" content="단단콩이 직접 써보고 만든 것만 골라 담았다. 아기핀·자취꿀템(멀티포트·빨래건조대·스팀다리미)·가계부·꿀템·숙소·자취 레시피·웹툴을 한 페이지에.">
 <meta property="og:title" content="단단콩 픽 · 놓치면 아쉬운 것만">
-<meta property="og:description" content="KC인증 아기핀부터 가계부 PDF, 올리브영 꿀템, 연말 숙소, 3분 레시피, 무료 웹툴까지 한 번에.">
+<meta property="og:description" content="KC인증 아기핀부터 자취꿀템 3종, 가계부 PDF, 올리브영 꿀템, 연말 숙소, 3분 레시피, 무료 웹툴까지 한 번에.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#f8f2e7">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233f1733'/%3E%3Cpath d='M40 16a18 18 0 1 0 8 24 14 14 0 0 1-8-24z' fill='%23e3cea0'/%3E%3C/svg%3E">
@@ -531,6 +560,20 @@ main {{ padding: 18px 0 8px; }}
   letter-spacing: -.005em;
 }}
 .card p {{ margin: 0; font-size: 13px; line-height: 1.62; color: var(--plum-mid); }}
+.thumb {{
+  display: block; margin: 0 0 11px;
+  border: 1px solid var(--gold-line); border-radius: 8px;
+  overflow: hidden; background: #fff;
+}}
+.thumb img {{ display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: contain; }}
+.card p.note {{ margin-top: 6px; font-size: 11.5px; color: var(--plum-soft); }}
+
+.tabnote {{
+  margin: 0 0 13px; padding: 9px 12px;
+  font-size: 11.5px; line-height: 1.65; color: var(--plum-mid);
+  background: var(--paper2); border: 1px dashed var(--gold-line); border-radius: 8px;
+}}
+.tabnote[hidden] {{ display: none; }}
 .foot {{
   display: flex; align-items: center; gap: 8px;
   padding: 10px 12px 11px 17px;
@@ -628,7 +671,7 @@ footer .mark {{ color: var(--gold); }}
     <div class="searchrow">
       <label class="search">
         <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8"/></svg>
-        <input id="q" type="search" placeholder="아기핀, 가계부, 립밤, 온천…" autocomplete="off" aria-label="큐레이션 검색">
+        <input id="q" type="search" placeholder="아기핀, 자취꿀템, 가계부, 립밤…" autocomplete="off" aria-label="큐레이션 검색">
       </label>
       <span class="count" id="count"><b>{len(ITEMS)}</b>개</span>
     </div>
@@ -638,6 +681,7 @@ footer .mark {{ color: var(--gold); }}
   </div>
 
   <main>
+    <p class="tabnote" id="tabnote" hidden><span class="mark">✦</span> 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 아래 가격은 2026년 12월 9일 확인 기준이라, 지금 쿠팡에서 보이는 가격이 우선이에요.</p>
     <div class="grid" id="grid">
 {cards}
     </div>
@@ -651,14 +695,14 @@ footer .mark {{ color: var(--gold); }}
     <section>
       <h2>제휴 · 판매 링크 안내</h2>
       이 페이지에는 제휴·판매 링크가 들어 있어요. 링크를 거쳐 구매가 이루어지면 일정액의 수수료를 받을 수 있고, 구매 가격은 달라지지 않아요.<br>
-      · 쿠팡 — 쿠팡 파트너스 활동의 일환으로, 링크를 거쳐 구매가 이루어지면 일정액의 수수료를 제공받습니다. 구매 가격은 달라지지 않아요.<br>
+      · 쿠팡 — 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 구매 가격은 달라지지 않아요.<br>
       · 올리브영 — 쇼핑 큐레이터 활동의 일환으로, 구매가 발생할 경우 일정액의 수수료를 제공받습니다.<br>
       · 토스쇼핑 — 쉐어링크 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다.<br>
       · 스마트스토어·크몽·래피드·마플샵 — 직접 판매하는 상품·서비스예요.
     </section>
     <section>
       <h2>가격과 재고</h2>
-      적어 둔 가격은 <b>2026년 12월 9일 확인 기준</b>이에요. 판매처 사정으로 바뀔 수 있으니, 링크를 눌렀을 때 보이는 가격이 우선이에요. 아기핀 3종 가격은 12월 8~9일 쿠팡 판매가 기준이고, 숙소·꿀템 영상은 기준일과 가격 변동 안내를 함께 봐 주세요.
+      적어 둔 가격은 <b>2026년 12월 9일 확인 기준</b>이에요. 판매처 사정으로 바뀔 수 있으니, 링크를 눌렀을 때 보이는 가격이 우선이에요. 아기핀 3종은 12월 8~9일, 자취꿀템 3종은 12월 9일 쿠팡 판매가 기준이고, 숙소·꿀템 영상은 기준일과 가격 변동 안내를 함께 봐 주세요.
     </section>
     <section>
       <h2>개인정보</h2>
@@ -678,6 +722,7 @@ footer .mark {{ color: var(--gold); }}
   var q = document.getElementById('q');
   var countEl = document.getElementById('count');
   var empty = document.getElementById('empty');
+  var tabnote = document.getElementById('tabnote');
   var toast = document.getElementById('toast');
   var total = cards.length;
   var active = 'all';
@@ -694,6 +739,7 @@ footer .mark {{ color: var(--gold); }}
     }});
     countEl.innerHTML = '<b>' + shown + '</b>개' + (shown === total ? '' : ' / ' + total);
     empty.classList.toggle('show', shown === 0);
+    tabnote.hidden = active !== 'jachwi';
   }}
 
   function setActive(key) {{
