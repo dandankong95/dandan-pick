@@ -22,10 +22,10 @@ ITEMS = [
          src="스마트스토어 · LUNEMOA 루네모아", url="https://naver.me/FTdlaJIe", badge="NEW",
          desc="25쪽. 월세지원·주거급여·청약통장·교통비·통신비까지 숨은 돈 찾기.",
          tags="지원금 청년 자취생 월세 환급 전자책 pdf"),
-    dict(cat="digital", title="LUNEMOA 루네모아 스토어 전체 보기", price="3종 판매중",
+    dict(cat="digital", title="LUNEMOA 루네모아 스토어 전체 보기", price="9종 판매중",
          src="스마트스토어 · LUNEMOA 루네모아", url="https://smartstore.naver.com/atelierdalbit",
-         desc="가계부·신청멘트·지원금 PDF를 한 가게에 모았어요. 네이버에서 바로 결제돼요.",
-         tags="스마트스토어 루네모아 LUNEMOA 스토어"),
+         desc="가계부·신청멘트·지원금 PDF에 AI 프롬프트, 아기 산타 양말까지. 네이버에서 바로 결제돼요.",
+         tags="스마트스토어 루네모아 LUNEMOA 스토어 아기양말"),
     dict(cat="digital", title="래피드 · 2027 플래너 7종 세트", price="5,000원",
          src="래피드", url="https://www.latpeed.com/products/WmxTd",
          desc="스마트스토어와 같은 플래너를 래피드에서도 살 수 있어요.",
@@ -235,6 +235,11 @@ CATLABEL = dict(CATS)
 #               src="쿠팡 파트너스", url="https://...", badge="NEW",
 #               desc="끝이 둥글어 머리 자국이 안 남는 5g 핀.", tags="아기 머리핀 똑딱핀")
 BABYPIN = [
+    dict(cat="babypin", title="국산 아기 유아 크리스마스 산타 양말 4켤레 세트", price="14,900원",
+         src="스마트스토어 · LUNEMOA 루네모아", url="https://smartstore.naver.com/atelierdalbit/products/13940618700", badge="NEW",
+         img="assets/baby-santa-socks.jpg", imgw=640, img_alt="국산 아기 유아 크리스마스 산타 양말 4켤레 세트",
+         desc="루돌프·트리·눈송이·스트라이프 네 켤레가 한 세트. 국산 KC 안전확인에 무료배송이에요.",
+         tags="아기양말 유아양말 산타양말 크리스마스양말 트리산타 돌선물 어린이집 유치원 선물 루네모아 LUNEMOA"),
     dict(cat="babypin", title="채니봉봉 플라밍고 헤어핀세트 8종", price="9,800원",
          src="쿠팡 · 로켓배송", url="https://link.coupang.com/a/jkmSctZd4m", badge="NEW",
          desc="리본핀·꽃집게핀·레이스핀·스팽글핀까지 8종이 한 박스에. 뚜껑 덮인 선물박스라 그대로 줘도 돼요. KC인증(36개월 이상).",
@@ -319,9 +324,9 @@ HTML = f"""<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>단단콩 픽 · 놓치면 아쉬운 것만</title>
-<meta name="description" content="단단콩이 직접 써보고 만든 것만 골라 담았다. 아기핀·자취꿀템(멀티포트·빨래건조대·스팀다리미)·가계부·꿀템·숙소·자취 레시피·웹툴을 한 페이지에.">
+<meta name="description" content="단단콩이 직접 써보고 만든 것만 골라 담았다. 아기핀·아기 산타 양말·자취꿀템(멀티포트·빨래건조대·스팀다리미)·가계부·꿀템·숙소·자취 레시피·웹툴을 한 페이지에.">
 <meta property="og:title" content="단단콩 픽 · 놓치면 아쉬운 것만">
-<meta property="og:description" content="KC인증 아기핀부터 자취꿀템 3종, 가계부 PDF, 올리브영 꿀템, 연말 숙소, 3분 레시피, 무료 웹툴까지 한 번에.">
+<meta property="og:description" content="KC인증 아기핀·산타 양말부터 자취꿀템 3종, 가계부 PDF, 올리브영 꿀템, 연말 숙소, 3분 레시피, 무료 웹툴까지 한 번에.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#f8f2e7">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233f1733'/%3E%3Cpath d='M40 16a18 18 0 1 0 8 24 14 14 0 0 1-8-24z' fill='%23e3cea0'/%3E%3C/svg%3E">
@@ -662,7 +667,7 @@ footer .mark {{ color: var(--gold); }}
       <div class="stats">
         <span><b>{len(ITEMS)}</b>개 담음</span>
         <span>카테고리 <b>{len(VISIBLE_CATS) - 1}</b>개</span>
-        <span>업데이트 <b>2026.12.09</b></span>
+        <span>업데이트 <b>2026.12.10</b></span>
       </div>
     </div>
   </header>
@@ -681,7 +686,7 @@ footer .mark {{ color: var(--gold); }}
   </div>
 
   <main>
-    <p class="tabnote" id="tabnote" hidden><span class="mark">✦</span> 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 아래 가격은 2026년 12월 9일 확인 기준이라, 지금 쿠팡에서 보이는 가격이 우선이에요.</p>
+    <p class="tabnote" id="tabnote" hidden><span class="mark">✦</span> 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 아래 가격은 2026년 12월 10일 확인 기준이라, 지금 쿠팡에서 보이는 가격이 우선이에요.</p>
     <div class="grid" id="grid">
 {cards}
     </div>
@@ -702,7 +707,7 @@ footer .mark {{ color: var(--gold); }}
     </section>
     <section>
       <h2>가격과 재고</h2>
-      적어 둔 가격은 <b>2026년 12월 9일 확인 기준</b>이에요. 판매처 사정으로 바뀔 수 있으니, 링크를 눌렀을 때 보이는 가격이 우선이에요. 아기핀 3종은 12월 8~9일, 자취꿀템 3종은 12월 9일 쿠팡 판매가 기준이고, 숙소·꿀템 영상은 기준일과 가격 변동 안내를 함께 봐 주세요.
+      적어 둔 가격은 <b>2026년 12월 10일 확인 기준</b>이에요. 판매처 사정으로 바뀔 수 있으니, 링크를 눌렀을 때 보이는 가격이 우선이에요. 아기핀 3종은 12월 8~9일 쿠팡 판매가, 산타 양말은 12월 10일 스마트스토어 판매가, 자취꿀템 3종은 12월 9일 쿠팡 판매가 기준이고, 숙소·꿀템 영상은 기준일과 가격 변동 안내를 함께 봐 주세요.
     </section>
     <section>
       <h2>개인정보</h2>
