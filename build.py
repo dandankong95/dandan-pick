@@ -218,7 +218,7 @@ ITEMS = [
 
 CATS = [
     ("all", "전체"),
-    ("babypin", "아기핀"),
+    ("babypin", "아기"),
     ("jachwi", "자취꿀템"),
     ("digital", "디지털·가계부"),
     ("item", "10초 꿀템"),
@@ -228,9 +228,10 @@ CATS = [
 ]
 CATLABEL = dict(CATS)
 
-# ── 아기핀 큐레이션 (2026-12-09 준비) ────────────────────────────────
+# ── 아기 큐레이션 (2026-12-09 준비, 2026-12-10 탭 이름 아기핀 → 아기) ────────────
 # 단단콩님이 실제 제휴 링크(쿠팡 파트너스 등)를 주시면 아래 형식 그대로 추가한다.
-# 리스트가 비어 있으면 '아기핀' 탭도 카드도 화면에 나타나지 않는다(빈 탭·임시 문구 없음).
+# 리스트가 비어 있으면 '아기' 탭도 카드도 화면에 나타나지 않는다(빈 탭·임시 문구 없음).
+# 탭·카드 표기는 '아기'지만, tags에 '아기핀'을 남겨 두어 "아기핀"으로 검색해도 계속 잡힌다.
 # 형식 예) dict(cat="babypin", title="아기 똑딱핀 6종 세트", price="9,900원",
 #               src="쿠팡 파트너스", url="https://...", badge="NEW",
 #               desc="끝이 둥글어 머리 자국이 안 남는 5g 핀.", tags="아기 머리핀 똑딱핀")
@@ -247,14 +248,14 @@ BABYPIN = [
     dict(cat="babypin", title="라라데이 똑딱핀 위드플라워 9p 세트", price="9,900원",
          src="쿠팡 · 로켓배송", url="https://link.coupang.com/a/jkmXpD8I2u", badge="NEW",
          desc="앞머리·잔머리 잡는 납작 똑딱핀 9개. 노랑·핑크·브라운 세 톤에 체크·꽃·도트 무늬가 섞여 있어요. KC인증(4세 이상).",
-         tags="똑딱핀 아기똑딱핀 앞머리핀 잔머리핀 유아헤어핀 라라데이 위드플라워 9p"),
+         tags="아기핀 똑딱핀 아기똑딱핀 앞머리핀 잔머리핀 유아헤어핀 라라데이 위드플라워 9p"),
     dict(cat="babypin", title="미미모 여아 헤어핀 선물세트 9종", price="11,900원",
          src="쿠팡", url="https://link.coupang.com/a/jkm1zExED6", badge="NEW",
          desc="리본·꽃자수·코사지까지 9종을 라벤더·그레이·크림으로 맞춘 선물박스. 정가 25,900원에서 내려온 가격이에요. KC인증(3세 이상).",
          tags="아기핀 헤어핀선물세트 출산선물 돌선물 라일락 미미모 유아액세서리"),
 ]
 # ── 자취꿀템 큐레이션 (2026-12-09 오픈) ───────────────────────────────
-# 아기핀과 같은 형식. sponsored=True면 rel에 sponsored가 붙고, img/note를 넣으면 카드에 사진·안내가 붙는다.
+# 아기와 같은 형식. sponsored=True면 rel에 sponsored가 붙고, img/note를 넣으면 카드에 사진·안내가 붙는다.
 # 이미지는 assets/에 원본 그대로(경로 규칙은 avatar.jpg와 동일, 별도 리사이즈 없음).
 JACHWI = [
     dict(cat="jachwi", title="키친아트 라팔 라면 멀티포트 1L 블랙 (KK-550MH)", price="14,400원",
@@ -276,7 +277,7 @@ JACHWI = [
          note="가격은 쿠팡에서 확인",
          tags="스팀다리미 핸디형 스탠드형 다리미 원룸 자취 꿀템 홈플래닛"),
 ]
-# 아기핀은 인스타 프로필 링크에서 바로 들어오므로 맨 앞, 자취꿀템은 그다음.
+# 아기는 인스타 프로필 링크에서 바로 들어오므로 맨 앞, 자취꿀템은 그다음.
 ITEMS = BABYPIN + JACHWI + ITEMS
 
 e = html.escape
@@ -676,7 +677,7 @@ footer .mark {{ color: var(--gold); }}
     <div class="searchrow">
       <label class="search">
         <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8"/></svg>
-        <input id="q" type="search" placeholder="아기핀, 자취꿀템, 가계부, 립밤…" autocomplete="off" aria-label="큐레이션 검색">
+        <input id="q" type="search" placeholder="아기, 자취꿀템, 가계부, 립밤…" autocomplete="off" aria-label="큐레이션 검색">
       </label>
       <span class="count" id="count"><b>{len(ITEMS)}</b>개</span>
     </div>
