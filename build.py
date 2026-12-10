@@ -587,7 +587,7 @@ main {{ padding: 18px 0 8px; }}
 .src {{
   flex: 1 1 auto; min-width: 0;
   font-size: 11px; color: var(--plum-soft);
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  line-height: 1.4; word-break: keep-all; white-space: normal;
 }}
 .copy {{
   flex: none; display: inline-flex; align-items: center; gap: 5px;
