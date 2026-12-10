@@ -654,7 +654,7 @@ footer .mark {{ color: var(--gold); }}
       <div class="hero-top">
         <img class="avatar" src="assets/avatar.jpg" alt="단단콩 캐릭터" width="68" height="68" loading="eager">
         <div class="hero-text">
-          <p class="overline">Atelier Dalbit</p>
+          <p class="overline">Lunemoa</p>
           <h1>단단콩 큐레이션</h1>
           <p class="tagline">놓치면 아쉬운 것만 골라 담았어요.</p>
         </div>
