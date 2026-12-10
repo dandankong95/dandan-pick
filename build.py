@@ -11,21 +11,21 @@ CREAM = "f8f2e7"
 ITEMS = [
     # ── 디지털·가계부 ────────────────────────────────────────────────
     dict(cat="digital", title="2027 만년형 가계부 · 플래너 7종 풀세트", price="4,900원",
-         src="스마트스토어 · 아틀리에 달빛", url="https://naver.me/FJOSEouG", badge="오픈특가",
+         src="스마트스토어 · LUNEMOA 루네모아", url="https://naver.me/FJOSEouG", badge="오픈특가",
          desc="습관·예산·주간·하루·지출·무지출까지 7장. 프린트해서 바로 쓰는 PDF예요.",
-         tags="가계부 플래너 2027 다이어리 굿노트 pdf 아틀리에달빛"),
+         tags="가계부 플래너 2027 다이어리 굿노트 pdf 루네모아 LUNEMOA"),
     dict(cat="digital", title="체험단 · 기자단 복붙 신청멘트 30선", price="9,900원",
-         src="스마트스토어 · 아틀리에 달빛", url="https://naver.me/xSBXqdT6", badge="NEW",
+         src="스마트스토어 · LUNEMOA 루네모아", url="https://naver.me/xSBXqdT6", badge="NEW",
          desc="23쪽. 멘트 30종 + 원고 구조 8단 + 14일 복구 루틴까지 한 번에.",
          tags="체험단 기자단 신청멘트 원고 전자책 pdf"),
     dict(cat="digital", title="2026·2027 자취생 · 청년 지원금 총정리", price="9,900원",
-         src="스마트스토어 · 아틀리에 달빛", url="https://naver.me/FTdlaJIe", badge="NEW",
+         src="스마트스토어 · LUNEMOA 루네모아", url="https://naver.me/FTdlaJIe", badge="NEW",
          desc="25쪽. 월세지원·주거급여·청약통장·교통비·통신비까지 숨은 돈 찾기.",
          tags="지원금 청년 자취생 월세 환급 전자책 pdf"),
-    dict(cat="digital", title="아틀리에 달빛 스토어 전체 보기", price="3종 판매중",
-         src="스마트스토어", url="https://smartstore.naver.com/atelierdalbit",
+    dict(cat="digital", title="LUNEMOA 루네모아 스토어 전체 보기", price="3종 판매중",
+         src="스마트스토어 · LUNEMOA 루네모아", url="https://smartstore.naver.com/atelierdalbit",
          desc="가계부·신청멘트·지원금 PDF를 한 가게에 모았어요. 네이버에서 바로 결제돼요.",
-         tags="스마트스토어 아틀리에달빛 스토어"),
+         tags="스마트스토어 루네모아 LUNEMOA 스토어"),
     dict(cat="digital", title="래피드 · 2027 플래너 7종 세트", price="5,000원",
          src="래피드", url="https://www.latpeed.com/products/WmxTd",
          desc="스마트스토어와 같은 플래너를 래피드에서도 살 수 있어요.",
@@ -46,7 +46,7 @@ ITEMS = [
          src="크몽", url="https://kmong.com/@단단콩",
          desc="블로그 원고·카드뉴스·숏폼 편집·AI 연출컷까지. 필요한 작업만 골라 요청해요.",
          tags="크몽 외주 원고 카드뉴스 숏폼 대행"),
-    dict(cat="digital", title="마플샵 · LUNEMOA 루네모아", price="24종 판매중",
+    dict(cat="digital", title="마플샵 · LUNEMOA 루네모아", price="33종 판매중",
          src="마플샵", url="https://marpple.shop/kr/lunemoa",
          desc="폰케이스·후드티·모찌 굿즈. 주문하면 바로 제작에 들어가요.",
          tags="마플샵 폰케이스 굿즈 모찌 후드티"),
@@ -708,7 +708,7 @@ footer .mark {{ color: var(--gold); }}
       <h2>개인정보</h2>
       이 페이지는 개인정보를 저장하지 않아요. 검색어와 탭 선택은 브라우저 안에서만 쓰이고 어디로도 보내지 않아요. 로그인도, 결제 정보 입력도 없어요.
     </section>
-    <p class="fine"><span class="mark">✦</span> 단단콩 · 아틀리에 달빛 · 2026</p>
+    <p class="fine"><span class="mark">✦</span> 단단콩 · LUNEMOA 루네모아 · 2026</p>
   </footer>
 </div>
 
