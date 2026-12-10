@@ -47,7 +47,7 @@ ITEMS = [
          desc="블로그 원고·카드뉴스·숏폼 편집·AI 연출컷까지. 필요한 작업만 골라 요청해요.",
          tags="크몽 외주 원고 카드뉴스 숏폼 대행"),
     dict(cat="digital", title="마플샵 · LUNEMOA 루네모아", price="24종 판매중",
-         src="마플샵", url="https://marpple.shop/kr/dandankong_shop",
+         src="마플샵", url="https://marpple.shop/kr/lunemoa",
          desc="폰케이스·후드티·모찌 굿즈. 주문하면 바로 제작에 들어가요.",
          tags="마플샵 폰케이스 굿즈 모찌 후드티"),
     dict(cat="digital", title="단단한 지원금 15초", price="유튜브 채널",
