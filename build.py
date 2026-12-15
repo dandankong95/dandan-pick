@@ -454,6 +454,34 @@ h1 {{
 }}
 .stats b {{ color: var(--plum); font-weight: 600; }}
 
+/* ── shortcut (크리에이터샵 등 바로가기) ── */
+.shortcut {{
+  margin-top: 12px;
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 13px 16px;
+  border: 1px solid var(--gold-line);
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--paper) 0%, var(--paper2) 100%);
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  color: inherit;
+}}
+a.shortcut:hover {{ border-color: var(--gold); }}
+.shortcut .sc-text {{ flex: 1 1 180px; min-width: 0; }}
+.shortcut .sc-title {{
+  display: block; font-family: var(--display); font-weight: 700;
+  font-size: 15px; color: var(--plum); margin: 0 0 2px;
+}}
+.shortcut .sc-desc {{ display: block; font-size: 12px; color: var(--plum-soft); }}
+.shortcut .sc-go {{
+  flex: 0 0 auto;
+  font-size: 12.5px; font-weight: 600;
+  color: #fdf8ef; background: var(--plum);
+  border-radius: 999px; padding: 8px 15px;
+  box-shadow: inset 0 0 0 1px rgba(227,206,160,.55);
+  white-space: nowrap;
+}}
+
 /* ── toolbar ── */
 .toolbar {{
   position: sticky; top: 0; z-index: 20;
@@ -668,10 +696,18 @@ footer .mark {{ color: var(--gold); }}
       <div class="stats">
         <span><b>{len(ITEMS)}</b>개 담음</span>
         <span>카테고리 <b>{len(VISIBLE_CATS) - 1}</b>개</span>
-        <span>업데이트 <b>2026.12.10</b></span>
+        <span>업데이트 <b>2026.12.15</b></span>
       </div>
     </div>
   </header>
+
+  <a class="shortcut" href="https://cshop.naver.com/dandankong" target="_blank" rel="noopener noreferrer">
+    <span class="sc-text">
+      <span class="sc-title">네이버 크리에이터샵 · 단단콩</span>
+      <span class="sc-desc">겨울 뷰티·자취 리빙·연말 선물까지 직접 고른 컬렉션 5개 (지금은 구매확정 시 수수료 +2% 구간)</span>
+    </span>
+    <span class="sc-go">컬렉션 구경하기 →</span>
+  </a>
 
   <div class="toolbar">
     <div class="searchrow">
@@ -704,6 +740,7 @@ footer .mark {{ color: var(--gold); }}
       · 쿠팡 — 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 구매 가격은 달라지지 않아요.<br>
       · 올리브영 — 쇼핑 큐레이터 활동의 일환으로, 구매가 발생할 경우 일정액의 수수료를 제공받습니다.<br>
       · 토스쇼핑 — 쉐어링크 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다.<br>
+      · 네이버 크리에이터샵 — 컬렉션을 거쳐 구매확정되면 브랜드 커넥트를 통해 일정액의 수수료를 받습니다.<br>
       · 스마트스토어·크몽·래피드·마플샵 — 직접 판매하는 상품·서비스예요.
     </section>
     <section>
